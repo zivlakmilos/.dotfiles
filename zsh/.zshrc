@@ -146,6 +146,9 @@ alias zkp="zk --working-dir=$HOME/notebook/personal/ edit -i"
 alias zkpd="zk --working-dir=$HOME/notebook/personal/ new --no-input journal/daily"
 alias zki="zk --working-dir=$HOME/notebook/work/ index && zk --working-dir=$HOME/notebook/personal/ index"
 
+alias claudew='CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude'
+alias claudep='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude'
+
 bindkey -s '^[m' 'tmux-sessionizer.sh\n'
 
 bindkey '^Y' autosuggest-accept
