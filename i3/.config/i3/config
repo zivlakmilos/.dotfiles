@@ -117,29 +117,31 @@ bindsym $mod+a focus parent
 #bindsym $mod+d focus child
 
 # Define monitors
-set $fm eDP-1
-set $sm VGA-1
+#set $fm eDP-1
+#set $sm VGA-1
+set $cm HDMI-4    #central monitor
+set $rm DP-1      #right monitor
 
-workspace 1 output $fm
-workspace 2 output $fm
-workspace 3 output $fm
-workspace 4 output $fm
-workspace 5 output $fm
-workspace 6 output $fm
-workspace 7 output $fm
-workspace 8 output $fm
-workspace 9 output $fm
-workspace 10 output $fm
-workspace 11 output $sm
-workspace 12 output $sm
-workspace 13 output $sm
-workspace 14 output $sm
-workspace 15 output $sm
-workspace 16 output $sm
-workspace 17 output $sm
-workspace 18 output $sm
-workspace 19 output $sm
-workspace 20 output $sm
+workspace 1 output $cm
+workspace 2 output $cm
+workspace 3 output $cm
+workspace 4 output $cm
+workspace 5 output $cm
+workspace 6 output $cm
+workspace 7 output $cm
+workspace 8 output $cm
+workspace 9 output $cm
+workspace 10 output $cm
+workspace 11 output $rm
+workspace 12 output $rm
+workspace 13 output $rm
+workspace 14 output $rm
+workspace 15 output $rm
+workspace 16 output $rm
+workspace 17 output $rm
+workspace 18 output $rm
+workspace 19 output $rm
+workspace 20 output $rm
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
@@ -328,6 +330,8 @@ client.background       #242424
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 exec_always --no-startup-id ~/.config/polybar/launch.sh
+
+exec_always --no-startup-id xrandr --output HDMI-4 --primary --output DP-1 --auto --rotate left --right-of HDMI-4
 
 exec_always --no-startup-id picom
 
