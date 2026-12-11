@@ -121,6 +121,7 @@ bindsym $mod+a focus parent
 #set $sm VGA-1
 set $cm HDMI-4    #central monitor
 set $rm DP-1      #right monitor
+set $rm DP-2      #left monitor
 
 workspace 1 output $cm
 workspace 2 output $cm
@@ -131,12 +132,12 @@ workspace 6 output $cm
 workspace 7 output $cm
 workspace 8 output $cm
 workspace 9 output $cm
-workspace 10 output $cm
-workspace 11 output $rm
-workspace 12 output $rm
-workspace 13 output $rm
-workspace 14 output $rm
-workspace 15 output $rm
+workspace 10 output $lm
+workspace 11 output $lm
+workspace 12 output $lm
+workspace 13 output $lm
+workspace 14 output $lm
+workspace 15 output $lm
 workspace 16 output $rm
 workspace 17 output $rm
 workspace 18 output $rm
@@ -331,7 +332,7 @@ client.background       #242424
 # finds out, if available)
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 
-exec_always --no-startup-id xrandr --output HDMI-4 --primary --output DP-1 --auto --rotate left --right-of HDMI-4
+exec_always --no-startup-id xrandr --output HDMI-4 --primary --output DP-1 --auto --rotate left --right-of HDMI-4 --output DP-2 --auto --rotate left --left-of HDMI-4
 
 exec_always --no-startup-id picom
 
