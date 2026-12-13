@@ -123,26 +123,26 @@ set $cm HDMI-4    #central monitor
 set $rm DP-1      #right monitor
 set $rm DP-2      #left monitor
 
+workspace 4 output $cm
 workspace 1 output $cm
 workspace 2 output $cm
 workspace 3 output $cm
-workspace 4 output $cm
 workspace 5 output $cm
 workspace 6 output $cm
 workspace 7 output $cm
 workspace 8 output $cm
 workspace 9 output $cm
-workspace 10 output $lm
+workspace 10 output $cm
 workspace 11 output $lm
 workspace 12 output $lm
 workspace 13 output $lm
 workspace 14 output $lm
 workspace 15 output $lm
+workspace 20 output $rm
 workspace 16 output $rm
 workspace 17 output $rm
 workspace 18 output $rm
 workspace 19 output $rm
-workspace 20 output $rm
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
@@ -353,8 +353,13 @@ bindsym Print exec --no-startup-id flameshot gui
 bindsym $mod+Shift+s exec --no-startup-id flameshot gui
 
 # Macro keyboard
-bindsym $alt+Ctrl+1 exec --no-startup-id timetrace stop
-bindsym $alt+Ctrl+2 exec --no-startup-id timetrace start hexagon +work +hexagon +coding
-bindsym $alt+Ctrl+4 exec --no-startup-id timetrace start hexagon +work +hexagon +meeting
-bindsym $alt+Ctrl+9 exec --no-startup-id timetrace start perfin +personal +coding
-bindsym $alt+Ctrl+7 exec --no-startup-id timetrace start pilotlog +personal +coding
+# bindsym $alt+Ctrl+1 exec --no-startup-id timetrace stop
+# bindsym $alt+Ctrl+2 exec --no-startup-id timetrace start hexagon +work +hexagon +coding
+# bindsym $alt+Ctrl+4 exec --no-startup-id timetrace start hexagon +work +hexagon +meeting
+# bindsym $alt+Ctrl+9 exec --no-startup-id timetrace start perfin +personal +coding
+# bindsym $alt+Ctrl+7 exec --no-startup-id timetrace start pilotlog +personal +coding
+
+bindsym $alt+Ctrl+1 exec --no-startup-id ~/bin/i3-windowizer.sh start coding
+bindsym $alt+Ctrl+2 exec --no-startup-id ~/bin/i3-windowizer.sh switch left
+bindsym $alt+Ctrl+4 exec --no-startup-id ~/bin/i3-windowizer.sh switch center
+bindsym $alt+Ctrl+6 exec --no-startup-id ~/bin/i3-windowizer.sh switch right
