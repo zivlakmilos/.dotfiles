@@ -5,6 +5,8 @@
 #   i3-windowizer.sh start <layout>             e.g. start coding
 #   i3-windowizer.sh switch <left|right|center> bring Personal/Work/Main to the
 #                                               central monitor, others go home
+#   i3-windowizer.sh workspace <n>              reset (switch center), then show
+#                                               workspace <n> on the central monitor
 
 CENTER_OUTPUT="HDMI-4"
 LEFT_OUTPUT="DP-2"  # personal
@@ -19,7 +21,7 @@ WORK="windowizer-work"
 # Each IncreaseFontSize step is 1pt, so starting at base+steps is the same as
 # pressing Ctrl+Plus that many times, without racing the window with fake keys.
 FONT_SIZE_BASE=11
-ZOOM_STEPS=5
+ZOOM_STEPS=8
 
 CENTER_WORKSPACE=5
 
@@ -28,6 +30,7 @@ SWAP_MARK="_windowizer_swap"
 usage() {
   echo "usage: $(basename "$0") start <coding>" >&2
   echo "       $(basename "$0") switch <left|right|center>" >&2
+  echo "       $(basename "$0") workspace <n>" >&2
   exit 1
 }
 
@@ -105,6 +108,14 @@ bring_to_center() {
   i3-msg -q "[instance=\"^${instance}\$\"] focus"
 }
 
+# Reset like "switch center", then show workspace <n> on the central monitor.
+goto_workspace() {
+  local ws=$1
+  bring_to_center "$MAIN"
+  i3-msg -q "focus output ${CENTER_OUTPUT}; workspace number ${ws}; \
+    move workspace to output ${CENTER_OUTPUT}"
+}
+
 [[ $# -eq 2 ]] || usage
 
 case "$1" in
@@ -125,5 +136,6 @@ switch)
   *) usage ;;
   esac
   ;;
+workspace) goto_workspace "$2" ;;
 *) usage ;;
 esac
