@@ -23,7 +23,7 @@ WORK="windowizer-work"
 FONT_SIZE_BASE=11
 ZOOM_STEPS=8
 
-CENTER_WORKSPACE=5
+CENTER_WORKSPACE=4
 
 SWAP_MARK="_windowizer_swap"
 
