@@ -1,5 +1,5 @@
 {
-  "CopilotChat.nvim": { "branch": "main", "commit": "2b7da97d655416462d4d5c38d0eb1f1eacc900a2" },
+  "CopilotChat.nvim": { "branch": "main", "commit": "63199ad33d5363e59591e42e51a519e6e12ac141" },
   "LazyVim": { "branch": "main", "commit": "3160cd5e6ad979e7da9130e5b96e32e25ace771b" },
   "LuaSnip": { "branch": "master", "commit": "8f449f085441b134cc7c14f7b4cb55b881f6871a" },
   "SchemaStore.nvim": { "branch": "main", "commit": "1b20a98e6d95d2c1f9bb486417e5de1a3ff64296" },
